@@ -2,6 +2,18 @@
 
 A simple Flask-based Dynamic DNS (DDNS) updater service that allows you to automatically update your Cloudflare DNS records with your current IP address. This is particularly useful for home servers with dynamic IP addresses.
 
+## TL;DR
+
+- **What it is:** a small Flask service that points a Cloudflare DNS record at the IP of whoever calls it. It's Dynamic DNS for home servers.
+- **Install:**
+  ```bash
+  git clone https://github.com/jpfranca-br/ddns.git && cd ddns
+  pip install flask requests
+  ```
+- **Configure:** edit `config.ini` with a username and password for the service, a Cloudflare API token (Zone → DNS → Edit) and your zone ID.
+- **Run:** `python3 ddns.py`. It listens on port 5000.
+- **Update a record** from any device: `curl -u "user:pass" "http://your-server:5000/?domain=home.example.com"`
+
 ## Features
 
 - Automatically updates Cloudflare DNS records with your current public IP address
